@@ -1,0 +1,44 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:functions",
+      "color": { "a": 1, "rgb": 4565949 }
+    },
+    {
+      "query": "path:sdd_ddd",
+      "color": { "a": 1, "rgb": 11428341 }
+    },
+    {
+      "query": "path:ood_architecture",
+      "color": { "a": 1, "rgb": 4563434 }
+    },
+    {
+      "query": "path:data_persistence",
+      "color": { "a": 1, "rgb": 15249464 }
+    },
+    {
+      "query": "path:roles_security",
+      "color": { "a": 1, "rgb": 14694976 }
+    },
+    {
+      "query": "path:odd_quality",
+      "color": { "a": 1, "rgb": 15580200 }
+    },
+    {
+      "query": "path:roadmap",
+      "color": { "a": 1, "rgb": 5624715 }
+    },
+    {
+      "query": "path:obsidian",
+      "color": { "a": 1, "rgb": 9868950 }
+    }
+  ],
+  "showArrow": true
+}
