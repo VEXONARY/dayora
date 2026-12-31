@@ -25,8 +25,8 @@ updated: 2026-12-30
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
 - **Subfase activa:** `1.1 — Definición de Tablas e Índices`
-- **Siguiente commit por ejecutar:** `C-011` (`feat(db): define habits and habit_entries Drift tables`)
-- **Estado del código base:** `C-010` aplicado (tablas Drift `categories`, `tasks`, `checklist_items` con índices/FKs). Fase 0 completa. Falta resto de tablas/DB/DAOs.
+- **Siguiente commit por ejecutar:** `C-012` (`feat(db): define routines, routine_items and exercise_entries tables`)
+- **Estado del código base:** `C-011` aplicado (tablas `habits`, `habit_entries` con `UNIQUE(habit_id,date_key)`). C-010 aplicado (categories/tasks/checklist_items). Falta C-012/C-013 y luego DB+DAOs.
 
 ---
 
