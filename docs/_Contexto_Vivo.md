@@ -25,8 +25,8 @@ updated: 2026-12-29
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 0 — Cimientos, Entorno, Core y Arquitectura Base`
 - **Subfase activa:** `0.1 — Configuración de Proyecto, Linting y Dependencias`
-- **Siguiente commit por ejecutar:** `C-002` (`chore(setup): enforce strict lint rules in analysis_options`)
-- **Estado del código base:** Documentación modular y bóveda Obsidian (`C-001`) confirmadas en Git por commits individuales. Código Flutter aún en plantilla inicial (`lib/main.dart`, `analysis_options.yaml` base).
+- **Siguiente commit por ejecutar:** `C-003` (`chore(setup): add core dependencies to pubspec`)
+- **Estado del código base:** `C-002` aplicado (lint estricto en `analysis_options.yaml`, `flutter analyze` en verde). Código Flutter aún en plantilla inicial (`lib/main.dart`); faltan dependencias core de Fase 0.
 
 ---
 
@@ -43,6 +43,7 @@ updated: 2026-12-29
 | Fecha | Commit / Hito | Qué se hizo | Siguiente acción |
 |---|---|---|---|
 | 2026-12-29 | `C-001` (modular) | Documentación modular (`sdd_ddd`, `ood_architecture`, `data_persistence`, `functions/*`, `roles_security`, `odd_quality`, `roadmap/*`, `obsidian`) + conector Obsidian confirmados en commits individuales. | Ejecutar `C-002` (`analysis_options.yaml`) y `C-003` (`pubspec.yaml`). |
+| 2026-12-30 | `C-002` | `analysis_options.yaml` endurecido (const/final/avoid_print/unawaited_futures/cancel_subscriptions/use_build_context_synchronously + exclusión `**/*.g.dart`); `flutter analyze` sin issues. | Ejecutar `C-003` (dependencias core en `pubspec.yaml`). |
 
 ---
 
