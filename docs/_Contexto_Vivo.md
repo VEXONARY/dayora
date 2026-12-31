@@ -4,8 +4,8 @@ tags:
   - dayora
   - contexto
   - estado
-phase: Fase 2 — Subfase 2.1
-next_commit: C-020
+phase: Fase 2 — Subfase 2.2
+next_commit: C-025
 updated: 2026-12-31
 ---
 
@@ -23,10 +23,10 @@ updated: 2026-12-31
 ---
 
 ## 2. Estado Actual de Implementación
-- **Fase activa:** `Fase 2 — Dominio y UI de Tareas (Hoy y Planificar)` (Fases 0 y 1 completadas)
-- **Subfase activa:** `2.1 — Dominio y Casos de Uso`
-- **Siguiente commit por ejecutar:** `C-020`
-- **Estado del código base:** Fase 1 cerrada (`C-010`..`C-019`): 11 tablas Drift, `AppDatabase` v1 con `PRAGMA foreign_keys = ON`, 8 DAOs (`TasksDao`, `HabitsDao`, `RoutinesDao`, `ExerciseDao`, `RemindersDao`, `StatsDao`, `WidgetConfigDao`, `BackupDao`), snapshot `test/data/schemas/drift_v1.json` y tests de integridad/migración en verde.
+- **Fase activa:** `Fase 2 — Dominio y UI de Tareas (Hoy y Planificar)` (Fases 0 y 1 completadas; Subfase 2.1 completada)
+- **Subfase activa:** `2.2 — Presentación de Hoy y Planificar`
+- **Siguiente commit por ejecutar:** `C-025` (`feat(tasks): add Riverpod controllers for Today and Planner`)
+- **Estado del código base:** Subfase 2.1 cerrada (`C-020`..`C-024`): entidades puras (`Task`, `ChecklistItem`, `Category`), `TimeConflictDetector`, `TaskRepositoryDrift` + mappers y casos de uso CRUD/toggle/vencidas (`test/unit/tasks/` 17/17 y `test/data/` 23/23 en verde).
 
 ---
 
@@ -61,6 +61,11 @@ updated: 2026-12-31
 | 2026-12-31 | `C-017` | `RoutinesDao` (`applyRoutineTransaction`, `existsRoutineForDate`, items ordenados) y `ExerciseDao` (`upsertExerciseEntry`, `watchSummaryByRange`) + `test/data/routines_dao_test.dart` en verde. | Ejecutar `C-018` (DAOs restantes). |
 | 2026-12-31 | `C-018` | `RemindersDao`, `StatsDao` (métricas separadas), `WidgetConfigDao` (CRUD + idempotencia con `SELECT changes()`) y `BackupDao` (exportación/reemplazo transaccional con rollback) + `test/data/backup_dao_test.dart` en verde (`test/data/` 21/21). | Ejecutar `C-019` (export schema y test migración). |
 | 2026-12-31 | `C-019` | Snapshot `test/data/schemas/drift_v1.json` exportado con `drift_dev schema dump` + `test/data/migrations_test.dart` en verde. **Fase 1 completada.** | Iniciar Fase 2: `C-020`. |
+| 2026-12-31 | `C-020` | Entidades puras `Task`, `ChecklistItem`, `Category` e interfaz `TaskRepository` (`features/tasks/domain/`). | Ejecutar `C-021`. |
+| 2026-12-31 | `C-021` | `TimeConflictDetector` + `test/unit/tasks/time_conflict_detector_test.dart` (5/5 en verde). | Ejecutar `C-022`. |
+| 2026-12-31 | `C-022` | `task_mappers.dart` y `TaskRepositoryDrift` (`features/tasks/data/`); `test/data/` 23/23 en verde. | Ejecutar `C-023`. |
+| 2026-12-31 | `C-023` | Casos de uso `CreateTask`, `UpdateTask`, `DeleteTask`, `ToggleTaskCompletion`, `ToggleChecklistItem` + `test/unit/tasks/task_use_cases_test.dart`. | Ejecutar `C-024`. |
+| 2026-12-31 | `C-024` | `WatchOverdueTasks`, `RescheduleOverdueTasks`, `DiscardOverdueTasks` + `test/unit/tasks/overdue_use_cases_test.dart` (`test/unit/tasks/` 17/17). **Subfase 2.1 completada.** | Ejecutar `C-025` (Riverpod controllers y UI Hoy/Planificar). |
 
 ---
 
