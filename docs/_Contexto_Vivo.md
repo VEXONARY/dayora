@@ -25,8 +25,8 @@ updated: 2026-12-30
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
 - **Subfase activa:** `1.1 — Definición de Tablas e Índices`
-- **Siguiente commit por ejecutar:** `C-010` (`feat(db): define categories, tasks and checklist_items Drift tables`)
-- **Estado del código base:** Fase 0 completa (`C-002`..`C-009`): lint/CI, deps, `core/domain` (Result/AppFailure, LocalDate/LocalTimeOfDay/Clock, DomainEventBus), tema Material 3, shell GoRouter + Riverpod bootstrap. `flutter analyze` y `flutter test` en verde. Falta capa Drift/SQLite.
+- **Siguiente commit por ejecutar:** `C-011` (`feat(db): define habits and habit_entries Drift tables`)
+- **Estado del código base:** `C-010` aplicado (tablas Drift `categories`, `tasks`, `checklist_items` con índices/FKs). Fase 0 completa. Falta resto de tablas/DB/DAOs.
 
 ---
 
