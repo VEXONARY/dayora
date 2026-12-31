@@ -4,8 +4,8 @@ tags:
   - dayora
   - contexto
   - estado
-phase: Fase 1 — Subfase 1.2
-next_commit: C-015
+phase: Fase 2 — Subfase 2.1
+next_commit: C-020
 updated: 2026-12-31
 ---
 
@@ -23,10 +23,10 @@ updated: 2026-12-31
 ---
 
 ## 2. Estado Actual de Implementación
-- **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
-- **Subfase activa:** `1.2 — Base de Datos, DAOs y Pruebas de Integridad`
-- **Siguiente commit por ejecutar:** `C-017` (`feat(db): implement RoutinesDao and ExerciseDao`)
-- **Estado del código base:** `C-016` aplicado (`HabitsDao` + upsert diario único + tests). Faltan DAOs/tests/migraciones (`C-017`..`C-019`).
+- **Fase activa:** `Fase 2 — Dominio y UI de Tareas (Hoy y Planificar)` (Fases 0 y 1 completadas)
+- **Subfase activa:** `2.1 — Dominio y Casos de Uso`
+- **Siguiente commit por ejecutar:** `C-020`
+- **Estado del código base:** Fase 1 cerrada (`C-010`..`C-019`): 11 tablas Drift, `AppDatabase` v1 con `PRAGMA foreign_keys = ON`, 8 DAOs (`TasksDao`, `HabitsDao`, `RoutinesDao`, `ExerciseDao`, `RemindersDao`, `StatsDao`, `WidgetConfigDao`, `BackupDao`), snapshot `test/data/schemas/drift_v1.json` y tests de integridad/migración en verde.
 
 ---
 
@@ -57,6 +57,10 @@ updated: 2026-12-31
 | 2026-12-31 | `C-013` | Tablas Drift `reminders` (notification_id unique, índice target), `widget_configs` (PK instance_id, FK opcional a task) y `processed_widget_actions` (ledger de idempotencia). | Ejecutar `C-014` (AppDatabase v1). |
 | 2026-12-31 | `C-014` | `AppDatabase` (Drift) schema v1 con `PRAGMA foreign_keys=ON` y generación `app_database.g.dart` (`dart run build_runner build`). | Ejecutar `C-015` (TasksDao + test). |
 | 2026-12-31 | `C-015` | `TasksDao` (watch por fecha/vencidas, toggle atómico tarea/checklist, reprogramación/descartar lote pendiente) + `test/data/tasks_dao_test.dart` en verde. | Ejecutar `C-016` (HabitsDao). |
+| 2026-12-31 | `C-016` | `HabitsDao` (upsert diario único por `(habit_id, date_key)`, historial y activos) + `test/data/habits_dao_test.dart` en verde. | Ejecutar `C-017` (RoutinesDao y ExerciseDao). |
+| 2026-12-31 | `C-017` | `RoutinesDao` (`applyRoutineTransaction`, `existsRoutineForDate`, items ordenados) y `ExerciseDao` (`upsertExerciseEntry`, `watchSummaryByRange`) + `test/data/routines_dao_test.dart` en verde. | Ejecutar `C-018` (DAOs restantes). |
+| 2026-12-31 | `C-018` | `RemindersDao`, `StatsDao` (métricas separadas), `WidgetConfigDao` (CRUD + idempotencia con `SELECT changes()`) y `BackupDao` (exportación/reemplazo transaccional con rollback) + `test/data/backup_dao_test.dart` en verde (`test/data/` 21/21). | Ejecutar `C-019` (export schema y test migración). |
+| 2026-12-31 | `C-019` | Snapshot `test/data/schemas/drift_v1.json` exportado con `drift_dev schema dump` + `test/data/migrations_test.dart` en verde. **Fase 1 completada.** | Iniciar Fase 2: `C-020`. |
 
 ---
 
