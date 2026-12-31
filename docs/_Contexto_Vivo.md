@@ -25,8 +25,8 @@ updated: 2026-12-31
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
 - **Subfase activa:** `1.2 — Base de Datos, DAOs y Pruebas de Integridad`
-- **Siguiente commit por ejecutar:** `C-016` (`feat(db): implement HabitsDao with daily upsert uniqueness`)
-- **Estado del código base:** `C-015` aplicado (`TasksDao` + tests data). `C-014` aplicó `AppDatabase` v1. Faltan DAOs/tests/migraciones (`C-016`..`C-019`).
+- **Siguiente commit por ejecutar:** `C-017` (`feat(db): implement RoutinesDao and ExerciseDao`)
+- **Estado del código base:** `C-016` aplicado (`HabitsDao` + upsert diario único + tests). Faltan DAOs/tests/migraciones (`C-017`..`C-019`).
 
 ---
 
