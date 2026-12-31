@@ -4,9 +4,9 @@ tags:
   - dayora
   - contexto
   - estado
-phase: Fase 1 — Subfase 1.1
-next_commit: C-010
-updated: 2026-12-30
+phase: Fase 1 — Subfase 1.2
+next_commit: C-015
+updated: 2026-12-31
 ---
 
 # 📍 Contexto Vivo del Proyecto (Memoria Continua)
@@ -25,8 +25,8 @@ updated: 2026-12-30
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
 - **Subfase activa:** `1.2 — Base de Datos, DAOs y Pruebas de Integridad`
-- **Siguiente commit por ejecutar:** `C-014` (`feat(db): configure AppDatabase with foreign keys pragma and schema v1`)
-- **Estado del código base:** Subfase 1.1 completa (`C-010`..`C-013`, tablas Drift definidas). Falta `AppDatabase` + generación + DAOs/tests/migraciones (`C-014`..`C-019`).
+- **Siguiente commit por ejecutar:** `C-015` (`feat(db): implement TasksDao with atomic checklist and reschedule queries`)
+- **Estado del código base:** `C-014` aplicado (`AppDatabase` Drift schema v1 + pragma `foreign_keys=ON` + `app_database.g.dart` generado). Faltan DAOs/tests/migraciones (`C-015`..`C-019`).
 
 ---
 
@@ -51,6 +51,11 @@ updated: 2026-12-30
 | 2026-12-30 | `C-007` | `DomainEventBus` in-memory broadcast + `DomainEvent`/`DayChanged` (`core/domain/events/`) con tests unitarios; `flutter analyze` + `flutter test test/unit/core/` en verde. | Ejecutar `C-008` (tema Material 3 + widgets compartidos). |
 | 2026-12-30 | `C-008` | Tema Material 3 light/dark (`core/theme/app_theme.dart`, `app_spacing.dart`) y widgets compartidos (`EmptyStateView`, `ConfirmActionDialog`); `flutter analyze` en verde. | Ejecutar `C-009` (GoRouter shell + Riverpod bootstrap). |
 | 2026-12-30 | `C-009` | Shell GoRouter (`StatefulShellRoute` 5 tabs) + rutas base (`AppRoutes`), bootstrap Riverpod (`ProviderScope`/`DayoraApp`/`app_providers` con `Clock` y `DomainEventBus`), `main.dart` migrado; test de shell en `test/widget/app_shell_test.dart`. `flutter analyze` + `flutter test` en verde. | Iniciar Fase 1: `C-010` (tablas Drift categorías/tareas/checklist). |
+| 2026-12-31 | `C-010` | Tablas Drift `categories`, `tasks`, `checklist_items` con FKs e índices (`idx_tasks_date_status`, `idx_tasks_routine_date`, `idx_checklist_task_order`). | Ejecutar `C-011` (habits/habit_entries). |
+| 2026-12-31 | `C-011` | Tablas Drift `habits` y `habit_entries` con `UNIQUE(habit_id,date_key)` e índice por fecha. | Ejecutar `C-012` (routines/routine_items/exercise_entries). |
+| 2026-12-31 | `C-012` | Tablas Drift `routines`, `routine_items`, `exercise_entries` (FKs cascade, índice por fecha). | Ejecutar `C-013` (reminders/widget_configs/processed_widget_actions). |
+| 2026-12-31 | `C-013` | Tablas Drift `reminders` (notification_id unique, índice target), `widget_configs` (PK instance_id, FK opcional a task) y `processed_widget_actions` (ledger de idempotencia). | Ejecutar `C-014` (AppDatabase v1). |
+| 2026-12-31 | `C-014` | `AppDatabase` (Drift) schema v1 con `PRAGMA foreign_keys=ON` y generación `app_database.g.dart` (`dart run build_runner build`). | Ejecutar `C-015` (TasksDao + test). |
 
 ---
 
