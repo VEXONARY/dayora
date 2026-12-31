@@ -25,8 +25,8 @@ updated: 2026-12-31
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
 - **Subfase activa:** `1.2 — Base de Datos, DAOs y Pruebas de Integridad`
-- **Siguiente commit por ejecutar:** `C-015` (`feat(db): implement TasksDao with atomic checklist and reschedule queries`)
-- **Estado del código base:** `C-014` aplicado (`AppDatabase` Drift schema v1 + pragma `foreign_keys=ON` + `app_database.g.dart` generado). Faltan DAOs/tests/migraciones (`C-015`..`C-019`).
+- **Siguiente commit por ejecutar:** `C-016` (`feat(db): implement HabitsDao with daily upsert uniqueness`)
+- **Estado del código base:** `C-015` aplicado (`TasksDao` + tests data). `C-014` aplicó `AppDatabase` v1. Faltan DAOs/tests/migraciones (`C-016`..`C-019`).
 
 ---
 
@@ -56,6 +56,7 @@ updated: 2026-12-31
 | 2026-12-31 | `C-012` | Tablas Drift `routines`, `routine_items`, `exercise_entries` (FKs cascade, índice por fecha). | Ejecutar `C-013` (reminders/widget_configs/processed_widget_actions). |
 | 2026-12-31 | `C-013` | Tablas Drift `reminders` (notification_id unique, índice target), `widget_configs` (PK instance_id, FK opcional a task) y `processed_widget_actions` (ledger de idempotencia). | Ejecutar `C-014` (AppDatabase v1). |
 | 2026-12-31 | `C-014` | `AppDatabase` (Drift) schema v1 con `PRAGMA foreign_keys=ON` y generación `app_database.g.dart` (`dart run build_runner build`). | Ejecutar `C-015` (TasksDao + test). |
+| 2026-12-31 | `C-015` | `TasksDao` (watch por fecha/vencidas, toggle atómico tarea/checklist, reprogramación/descartar lote pendiente) + `test/data/tasks_dao_test.dart` en verde. | Ejecutar `C-016` (HabitsDao). |
 
 ---
 
