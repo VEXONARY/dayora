@@ -4,9 +4,9 @@ tags:
   - dayora
   - contexto
   - estado
-phase: Fase 0 — Subfase 0.1
-next_commit: C-002
-updated: 2026-12-29
+phase: Fase 0 — Subfase 0.3
+next_commit: C-009
+updated: 2026-12-30
 ---
 
 # 📍 Contexto Vivo del Proyecto (Memoria Continua)
@@ -25,8 +25,8 @@ updated: 2026-12-29
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 0 — Cimientos, Entorno, Core y Arquitectura Base`
 - **Subfase activa:** `0.3 — Tema Material 3, Shell de Navegación y Bootstrap` (0.1 y 0.2 completadas)
-- **Siguiente commit por ejecutar:** `C-008` (`feat(theme): configure Material 3 light/dark themes and shared widgets`)
-- **Estado del código base:** Subfase 0.2 completa (`C-005` Result/AppFailure, `C-006` LocalDate/LocalTimeOfDay/Clock, `C-007` DomainEventBus) con tests unitarios en verde. Falta tema/shell/router/bootstrap.
+- **Siguiente commit por ejecutar:** `C-009` (`feat(router): setup GoRouter shell navigation and Riverpod bootstrap`)
+- **Estado del código base:** `C-008` aplicado (tema Material 3 light/dark + `AppSpacing` + `EmptyStateView`/`ConfirmActionDialog`). Falta shell GoRouter + bootstrap Riverpod + `main.dart`/`app.dart`.
 
 ---
 
@@ -49,6 +49,7 @@ updated: 2026-12-29
 | 2026-12-30 | `C-005` | `Result<T,E>` sellado + jerarquía `AppFailure` (`core/domain/result/`) con tests unitarios (`test/unit/core/result_test.dart`) en verde. | Ejecutar `C-006` (LocalDate/LocalTimeOfDay/Clock). |
 | 2026-12-30 | `C-006` | `LocalDate` (ISO `yyyy-MM-dd`), `LocalTimeOfDay` (minutos 0..1439) y `Clock`/`SystemClock`/`FakeClock` (`core/domain/`) con tests unitarios. | Ejecutar `C-007` (DomainEventBus). |
 | 2026-12-30 | `C-007` | `DomainEventBus` in-memory broadcast + `DomainEvent`/`DayChanged` (`core/domain/events/`) con tests unitarios; `flutter analyze` + `flutter test test/unit/core/` en verde. | Ejecutar `C-008` (tema Material 3 + widgets compartidos). |
+| 2026-12-30 | `C-008` | Tema Material 3 light/dark (`core/theme/app_theme.dart`, `app_spacing.dart`) y widgets compartidos (`EmptyStateView`, `ConfirmActionDialog`); `flutter analyze` en verde. | Ejecutar `C-009` (GoRouter shell + Riverpod bootstrap). |
 
 ---
 
