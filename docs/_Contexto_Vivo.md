@@ -25,8 +25,8 @@ updated: 2026-12-29
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 0 — Cimientos, Entorno, Core y Arquitectura Base`
 - **Subfase activa:** `0.2 — Núcleo de Dominio Puro (core/domain)` (0.1 completada)
-- **Siguiente commit por ejecutar:** `C-005` (`feat(core): add Result and AppFailure sealed types`)
-- **Estado del código base:** Subfase 0.1 completa (`C-002` lint estricto, `C-003` deps core/dev, `C-004` CI). Código funcional aún en plantilla inicial (`lib/main.dart`); falta núcleo `core/domain`.
+- **Siguiente commit por ejecutar:** `C-006` (`feat(core): add LocalDate, LocalTimeOfDay and Clock abstractions`)
+- **Estado del código base:** `C-005` aplicado (`Result`/`AppFailure` sellados + tests). Siguiente: value objects de fecha/hora y reloj.
 
 ---
 
@@ -46,6 +46,7 @@ updated: 2026-12-29
 | 2026-12-30 | `C-002` | `analysis_options.yaml` endurecido (const/final/avoid_print/unawaited_futures/cancel_subscriptions/use_build_context_synchronously + exclusión `**/*.g.dart`); `flutter analyze` sin issues. | Ejecutar `C-003` (dependencias core en `pubspec.yaml`). |
 | 2026-12-30 | `C-003` | Dependencias core agregadas (`flutter_riverpod`/`riverpod_annotation`, `go_router`, `drift`/`sqlite3_flutter_libs`, `path_provider`/`path`, `uuid`, `shared_preferences`, `intl`) y dev_deps (`build_runner`, `drift_dev`, `riverpod_generator`, `mocktail`); `flutter analyze` en verde. Plugins nativos regenerados (linux/macos/windows). | Ejecutar `C-004` (CI GitHub Actions). |
 | 2026-12-30 | `C-004` | Workflow CI agregado (`.github/workflows/ci.yml`): `flutter pub get` + `flutter analyze` + `flutter test` en Ubuntu (Flutter stable 3.50.4). YAML validado. | Ejecutar `C-005` (Result/AppFailure + test). |
+| 2026-12-30 | `C-005` | `Result<T,E>` sellado + jerarquía `AppFailure` (`core/domain/result/`) con tests unitarios (`test/unit/core/result_test.dart`) en verde. | Ejecutar `C-006` (LocalDate/LocalTimeOfDay/Clock). |
 
 ---
 
