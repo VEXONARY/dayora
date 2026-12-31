@@ -4,8 +4,8 @@ tags:
   - dayora
   - contexto
   - estado
-phase: Fase 0 — Subfase 0.3
-next_commit: C-009
+phase: Fase 1 — Subfase 1.1
+next_commit: C-010
 updated: 2026-12-30
 ---
 
@@ -23,10 +23,10 @@ updated: 2026-12-30
 ---
 
 ## 2. Estado Actual de Implementación
-- **Fase activa:** `Fase 0 — Cimientos, Entorno, Core y Arquitectura Base`
-- **Subfase activa:** `0.3 — Tema Material 3, Shell de Navegación y Bootstrap` (0.1 y 0.2 completadas)
-- **Siguiente commit por ejecutar:** `C-009` (`feat(router): setup GoRouter shell navigation and Riverpod bootstrap`)
-- **Estado del código base:** `C-008` aplicado (tema Material 3 light/dark + `AppSpacing` + `EmptyStateView`/`ConfirmActionDialog`). Falta shell GoRouter + bootstrap Riverpod + `main.dart`/`app.dart`.
+- **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
+- **Subfase activa:** `1.1 — Definición de Tablas e Índices`
+- **Siguiente commit por ejecutar:** `C-010` (`feat(db): define categories, tasks and checklist_items Drift tables`)
+- **Estado del código base:** Fase 0 completa (`C-002`..`C-009`): lint/CI, deps, `core/domain` (Result/AppFailure, LocalDate/LocalTimeOfDay/Clock, DomainEventBus), tema Material 3, shell GoRouter + Riverpod bootstrap. `flutter analyze` y `flutter test` en verde. Falta capa Drift/SQLite.
 
 ---
 
@@ -50,6 +50,7 @@ updated: 2026-12-30
 | 2026-12-30 | `C-006` | `LocalDate` (ISO `yyyy-MM-dd`), `LocalTimeOfDay` (minutos 0..1439) y `Clock`/`SystemClock`/`FakeClock` (`core/domain/`) con tests unitarios. | Ejecutar `C-007` (DomainEventBus). |
 | 2026-12-30 | `C-007` | `DomainEventBus` in-memory broadcast + `DomainEvent`/`DayChanged` (`core/domain/events/`) con tests unitarios; `flutter analyze` + `flutter test test/unit/core/` en verde. | Ejecutar `C-008` (tema Material 3 + widgets compartidos). |
 | 2026-12-30 | `C-008` | Tema Material 3 light/dark (`core/theme/app_theme.dart`, `app_spacing.dart`) y widgets compartidos (`EmptyStateView`, `ConfirmActionDialog`); `flutter analyze` en verde. | Ejecutar `C-009` (GoRouter shell + Riverpod bootstrap). |
+| 2026-12-30 | `C-009` | Shell GoRouter (`StatefulShellRoute` 5 tabs) + rutas base (`AppRoutes`), bootstrap Riverpod (`ProviderScope`/`DayoraApp`/`app_providers` con `Clock` y `DomainEventBus`), `main.dart` migrado; test de shell en `test/widget/app_shell_test.dart`. `flutter analyze` + `flutter test` en verde. | Iniciar Fase 1: `C-010` (tablas Drift categorías/tareas/checklist). |
 
 ---
 
