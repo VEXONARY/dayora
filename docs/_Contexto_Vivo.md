@@ -24,9 +24,9 @@ updated: 2026-12-30
 
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
-- **Subfase activa:** `1.1 — Definición de Tablas e Índices`
-- **Siguiente commit por ejecutar:** `C-013` (`feat(db): define reminders, widget_configs and processed_widget_actions tables`)
-- **Estado del código base:** `C-012` aplicado (tablas `routines`, `routine_items`, `exercise_entries`). C-010/C-011 aplicados. Falta C-013 y luego DB+DAOs (1.2).
+- **Subfase activa:** `1.2 — Base de Datos, DAOs y Pruebas de Integridad`
+- **Siguiente commit por ejecutar:** `C-014` (`feat(db): configure AppDatabase with foreign keys pragma and schema v1`)
+- **Estado del código base:** Subfase 1.1 completa (`C-010`..`C-013`, tablas Drift definidas). Falta `AppDatabase` + generación + DAOs/tests/migraciones (`C-014`..`C-019`).
 
 ---
 
