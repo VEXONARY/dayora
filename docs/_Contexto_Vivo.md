@@ -24,9 +24,9 @@ updated: 2026-12-29
 
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 0 — Cimientos, Entorno, Core y Arquitectura Base`
-- **Subfase activa:** `0.1 — Configuración de Proyecto, Linting y Dependencias`
-- **Siguiente commit por ejecutar:** `C-004` (`ci(setup): add github actions workflow for analyze and tests`)
-- **Estado del código base:** `C-003` aplicado (dependencias core + dev_deps en `pubspec.yaml`; plugins nativos regenerados para linux/macos/windows). Código Flutter aún en plantilla inicial (`lib/main.dart`).
+- **Subfase activa:** `0.2 — Núcleo de Dominio Puro (core/domain)` (0.1 completada)
+- **Siguiente commit por ejecutar:** `C-005` (`feat(core): add Result and AppFailure sealed types`)
+- **Estado del código base:** Subfase 0.1 completa (`C-002` lint estricto, `C-003` deps core/dev, `C-004` CI). Código funcional aún en plantilla inicial (`lib/main.dart`); falta núcleo `core/domain`.
 
 ---
 
@@ -45,6 +45,7 @@ updated: 2026-12-29
 | 2026-12-29 | `C-001` (modular) | Documentación modular (`sdd_ddd`, `ood_architecture`, `data_persistence`, `functions/*`, `roles_security`, `odd_quality`, `roadmap/*`, `obsidian`) + conector Obsidian confirmados en commits individuales. | Ejecutar `C-002` (`analysis_options.yaml`) y `C-003` (`pubspec.yaml`). |
 | 2026-12-30 | `C-002` | `analysis_options.yaml` endurecido (const/final/avoid_print/unawaited_futures/cancel_subscriptions/use_build_context_synchronously + exclusión `**/*.g.dart`); `flutter analyze` sin issues. | Ejecutar `C-003` (dependencias core en `pubspec.yaml`). |
 | 2026-12-30 | `C-003` | Dependencias core agregadas (`flutter_riverpod`/`riverpod_annotation`, `go_router`, `drift`/`sqlite3_flutter_libs`, `path_provider`/`path`, `uuid`, `shared_preferences`, `intl`) y dev_deps (`build_runner`, `drift_dev`, `riverpod_generator`, `mocktail`); `flutter analyze` en verde. Plugins nativos regenerados (linux/macos/windows). | Ejecutar `C-004` (CI GitHub Actions). |
+| 2026-12-30 | `C-004` | Workflow CI agregado (`.github/workflows/ci.yml`): `flutter pub get` + `flutter analyze` + `flutter test` en Ubuntu (Flutter stable 3.50.4). YAML validado. | Ejecutar `C-005` (Result/AppFailure + test). |
 
 ---
 
