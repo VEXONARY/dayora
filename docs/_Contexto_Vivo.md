@@ -25,8 +25,8 @@ updated: 2026-12-30
 ## 2. Estado Actual de Implementación
 - **Fase activa:** `Fase 1 — Persistencia Local (Drift / SQLite)` (Fase 0 completada)
 - **Subfase activa:** `1.1 — Definición de Tablas e Índices`
-- **Siguiente commit por ejecutar:** `C-012` (`feat(db): define routines, routine_items and exercise_entries tables`)
-- **Estado del código base:** `C-011` aplicado (tablas `habits`, `habit_entries` con `UNIQUE(habit_id,date_key)`). C-010 aplicado (categories/tasks/checklist_items). Falta C-012/C-013 y luego DB+DAOs.
+- **Siguiente commit por ejecutar:** `C-013` (`feat(db): define reminders, widget_configs and processed_widget_actions tables`)
+- **Estado del código base:** `C-012` aplicado (tablas `routines`, `routine_items`, `exercise_entries`). C-010/C-011 aplicados. Falta C-013 y luego DB+DAOs (1.2).
 
 ---
 
