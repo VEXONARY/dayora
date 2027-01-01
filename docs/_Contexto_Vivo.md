@@ -4,8 +4,8 @@ tags:
   - dayora
   - contexto
   - estado
-phase: Fase 2 — Subfase 2.2
-next_commit: C-025
+phase: Fase 3 — Subfase 3.1
+next_commit: C-032
 updated: 2026-12-31
 ---
 
@@ -23,10 +23,10 @@ updated: 2026-12-31
 ---
 
 ## 2. Estado Actual de Implementación
-- **Fase activa:** `Fase 2 — Dominio y UI de Tareas (Hoy y Planificar)` (Fases 0 y 1 completadas; Subfase 2.1 completada)
-- **Subfase activa:** `2.2 — Presentación de Hoy y Planificar`
-- **Siguiente commit por ejecutar:** `C-025` (`feat(tasks): add Riverpod controllers for Today and Planner`)
-- **Estado del código base:** Subfase 2.1 cerrada (`C-020`..`C-024`): entidades puras (`Task`, `ChecklistItem`, `Category`), `TimeConflictDetector`, `TaskRepositoryDrift` + mappers y casos de uso CRUD/toggle/vencidas (`test/unit/tasks/` 17/17 y `test/data/` 23/23 en verde).
+- **Fase activa:** `Fase 3 — Módulo Hábitos y Rachas` (Fases 0, 1 y 2 completadas)
+- **Subfase activa:** `3.1 — Dominio y Rachas`
+- **Siguiente commit por ejecutar:** `C-032`
+- **Estado del código base:** Fase 2 cerrada (`C-020`..`C-031`): módulo `tasks` completo (dominio puro, repositorio Drift, Riverpod providers, `TodayScreen`, `PlannerScreen`, `TaskFormSheet` con aviso de conflictos, `RescheduleSheet`, `TaskDetailScreen` con checklist editable) cableado en GoRouter. Primera versión usable de la app lista para probar.
 
 ---
 
@@ -66,6 +66,8 @@ updated: 2026-12-31
 | 2026-12-31 | `C-022` | `task_mappers.dart` y `TaskRepositoryDrift` (`features/tasks/data/`); `test/data/` 23/23 en verde. | Ejecutar `C-023`. |
 | 2026-12-31 | `C-023` | Casos de uso `CreateTask`, `UpdateTask`, `DeleteTask`, `ToggleTaskCompletion`, `ToggleChecklistItem` + `test/unit/tasks/task_use_cases_test.dart`. | Ejecutar `C-024`. |
 | 2026-12-31 | `C-024` | `WatchOverdueTasks`, `RescheduleOverdueTasks`, `DiscardOverdueTasks` + `test/unit/tasks/overdue_use_cases_test.dart` (`test/unit/tasks/` 17/17). **Subfase 2.1 completada.** | Ejecutar `C-025` (Riverpod controllers y UI Hoy/Planificar). |
+| 2027-01-01 | `C-025`..`C-030` | Providers Riverpod 3 (`appDatabaseProvider`, `tasks_providers`), `TaskTile`, `TodayScreen`, `OverdueTasksSection`/`RescheduleSheet`, `TaskFormSheet` (warning no bloqueante), `ChecklistEditor`/`TaskDetailScreen`, `PlannerScreen` (scrollable `ListView`) y rutas cableadas en `app_router.dart`. | Ejecutar `C-031` (widget tests). |
+| 2027-01-01 | `C-031` | `FakeTaskRepository` puro Dart en memoria + `today_screen_test.dart`, `planner_screen_test.dart` y `app_shell_test.dart` actualizados (`test/widget/` 5/5 en 1s). **Fase 2 completada.** | Iniciar Fase 3: `C-032` (hábitos y rachas). |
 
 ---
 
