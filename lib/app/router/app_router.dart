@@ -3,6 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dayora/app/router/app_routes.dart';
+import 'package:dayora/features/tasks/presentation/providers/tasks_providers.dart';
+import 'package:dayora/features/tasks/presentation/screens/planner_screen.dart';
+import 'package:dayora/features/tasks/presentation/screens/task_detail_screen.dart';
+import 'package:dayora/features/tasks/presentation/screens/today_screen.dart';
+import 'package:dayora/features/tasks/presentation/widgets/overdue_tasks_section.dart';
+import 'package:dayora/features/tasks/presentation/widgets/task_form_sheet.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -25,9 +31,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.today,
                 name: 'today',
-                builder: (context, state) => const _PlaceholderScreen(
-                  title: 'Hoy',
-                  message: 'Tus actividades de hoy aparecerán aquí.',
+                builder: (context, state) => TodayScreen(
+                  overdueSection: const OverdueTasksSection(),
+                  onAddTask: () => TaskFormSheet.show(
+                    context,
+                    initialDate: ref.read(todayDateProvider),
+                  ),
                 ),
               ),
             ],
@@ -37,10 +46,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.planner,
                 name: 'planner',
-                builder: (context, state) => const _PlaceholderScreen(
-                  title: 'Planificar',
-                  message: 'Planifica tareas y rutinas por fecha.',
-                ),
+                builder: (context, state) => const PlannerScreen(),
               ),
             ],
           ),
@@ -103,10 +109,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'task-detail',
         builder: (context, state) {
           final taskId = state.pathParameters['taskId'] ?? '';
-          return _PlaceholderScreen(
-            title: 'Detalle de tarea',
-            message: 'Tarea: $taskId',
-          );
+          return TaskDetailScreen(taskId: taskId);
         },
       ),
       GoRoute(
